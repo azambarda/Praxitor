@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Premium domains for sale. Make an offer and receive a quick reply." />
+  <title>Domain for Sale</title>
+
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --card:#121a2a;
+      --text:#e8eefc;
+      --muted:#b7c1da;
+      --line:rgba(255,255,255,.10);
+      --accent:#4da3ff;
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 980px;
+      --font: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      background: var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 60px;}
+    header{display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;}
+    .brand{font-weight:800; font-size:18px}
+    nav a{margin-left:14px; font-size:14px; color:var(--muted); text-decoration:none}
+    nav a:hover{text-decoration:underline}
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+      border:1px solid var(--line);
+      margin-bottom:16px;
+    }
+
+    h1{margin-top:0; font-size:32px}
+    h2{font-size:18px}
+    p{color:var(--muted)}
+
+    .domain{
+      font-size:26px;
+      font-weight:900;
+      margin:8px 0;
+      word-break:break-word;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:12px 16px;
+      border-radius:12px;
+      background:var(--accent);
+      color:#000;
+      font-weight:800;
+      text-decoration:none;
+      margin-right:10px;
+    }
+
+    input, textarea{
+      width:100%;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:#0e1424;
+      color:var(--text);
+      margin-bottom:10px;
+      font-size:14px;
+    }
+    textarea{min-height:120px}
+
+    button{
+      padding:12px 16px;
+      border-radius:12px;
+      border:none;
+      background:var(--accent);
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    footer{
+      margin-top:30px;
+      font-size:13px;
+      color:var(--muted);
+      border-top:1px solid var(--line);
+      padding-top:16px;
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+  </style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">Domains Portfolio</div>
+    <nav>
+      <a href="#offer">Make an offer</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <div class="card">
+    <h1>This domain may be for sale</h1>
+    <p>You reached this page because you typed or visited a domain from my portfolio.</p>
+
+    <div>
+      <strong>Requested domain:</strong>
+      <div class="domain" id="domainName">your-domain.com</div>
+    </div>
+
+    <a class="btn" id="emailBtn" href="#">Email an offer</a>
+  </div>
+
+  <div class="card" id="offer">
+    <h2>Send your offer</h2>
+    <p>Fill out the form below. Your message will be sent directly to my email.</p>
+
+    <!-- FORM SUBMIT (NO ACCOUNT REQUIRED) -->
+    <form action="https://formsubmit.co/info@praxitor.com" method="POST">
+      <input type="hidden" name="_subject" value="New domain offer">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+
+      <input type="text" name="name" placeholder="Your name" required>
+      <input type="email" name="email" placeholder="Your email" required>
+      <input type="text" name="domain" id="domainField" placeholder="Domain" required>
+      <input type="text" name="offer" placeholder="Your offer (USD / EUR)" required>
+      <textarea name="message" placeholder="Message (optional)"></textarea>
+
+      <button type="submit">Send offer</button>
+    </form>
+  </div>
+
+  <div class="card" id="faq">
+    <h2>FAQ</h2>
+    <p><strong>Is the domain available?</strong><br>
+    Most domains are available, but availability is confirmed after contact.</p>
+
+    <p><strong>Do you accept escrow?</strong><br>
+    Yes, for higher-value transactions.</p>
+
+    <p><strong>Why does this page show a specific domain?</strong><br>
+    Each domain redirects here using a parameter like <code>?d=example.com</code>.</p>
+  </div>
+
+  <footer>
+    <div>© <span id="year"></span> • Praxitor Domains</div>
+    <div>Contact: info@praxitor.com</div>
+  </footer>
+
+</div>
+
+<script>
+  function sanitizeDomain(d){
+    if(!d) return "";
+    d = d.toLowerCase().trim();
+    if(!/^[a-z0-9.-]+$/.test(d)) return "";
+    if(!d.includes(".")) return "";
+    return d;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const domain = sanitizeDomain(params.get("d")) || "your-domain.com";
+
+  document.getElementById("domainName").textContent = domain;
+  document.getElementById("domainField").value = domain;
+
+  const emailBtn = document.getElementById("emailBtn");
+  emailBtn.href =
+    "mailto:info@praxitor.com"
+    + "?subject=" + encodeURIComponent("Offer for domain " + domain)
+    + "&body=" + encodeURIComponent("Hello,\n\nI am interested in the domain:\n" + domain + "\n\nMy offer is:\n\nThanks.");
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
